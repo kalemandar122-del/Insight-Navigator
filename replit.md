@@ -25,3 +25,23 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+### ML Data Analysis & Decision Support (`artifacts/data-analysis`)
+
+- **Frontend**: React (Vite) with Tailwind CSS, Recharts, react-dropzone
+- **Backend**: Python Flask (`artifacts/flask-backend/app.py`) serving at `/flask-api/`
+- **Port**: Frontend on 20144, Flask on 5001
+- **AI**: Claude (claude-haiku-4-5) via Replit AI Integrations (Anthropic) for insights
+- **Features**:
+  - CSV drag-and-drop upload with auto-analysis (pandas)
+  - Column type detection (numeric, categorical, datetime)
+  - Summary stats (mean, median, std, quartiles, missing %)
+  - Top correlations via pandas corr()
+  - Outlier detection with IQR method (highlighted red in charts)
+  - Auto-rendered charts: bar (categorical), line (time-series), scatter (numeric)
+  - Column selector dropdown to switch chart views
+  - AI decision insights panel: 3 insights + 2 recommendations in JSON format
+  - Color-coded severity badges (critical/warning/info)
+- **No auth, no database** — state stored in React only
