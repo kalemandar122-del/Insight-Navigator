@@ -50,8 +50,10 @@ export function InsightsPage({ summary }: InsightsPageProps) {
       });
 
       if (!res.ok) {
-        const body = await res.json();
-        throw new Error(body.error || "Failed to generate insights");
+        const text = await res.text();
+        let message = "Failed to generate insights";
+        try { message = JSON.parse(text).error || message; } catch { /* non-JSON error body */ }
+        throw new Error(message);
       }
 
       const data: AIInsightsResponse = await res.json();

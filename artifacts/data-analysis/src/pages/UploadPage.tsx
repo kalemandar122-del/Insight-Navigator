@@ -35,8 +35,10 @@ export function UploadPage({ onAnalysisComplete }: UploadPageProps) {
       });
 
       if (!res.ok) {
-        const body = await res.json();
-        throw new Error(body.error || "Analysis failed");
+        const text = await res.text();
+        let message = "Analysis failed";
+        try { message = JSON.parse(text).error || message; } catch { /* non-JSON error body */ }
+        throw new Error(message);
       }
 
       const result: AnalysisResult = await res.json();

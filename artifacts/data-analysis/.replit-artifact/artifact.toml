@@ -38,5 +38,16 @@ localPort = 5001
 [services.development]
 run = "python /home/runner/workspace/artifacts/flask-backend/app.py"
 
+[services.production]
+
+[services.production.run]
+args = ["python", "artifacts/flask-backend/app.py"]
+
+[services.production.run.env]
+FLASK_PORT = "5001"
+
+[services.production.health.startup]
+path = "/flask-api/health"
+
 [services.env]
 FLASK_PORT = "5001"
